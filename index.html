@@ -2905,6 +2905,7 @@ function renderProducerRows(){
       +'<div style="min-width:0;"><div style="color:#fff;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+escapeHtml(name)+tag+'</div>'
       +'<div style="font-size:10px;margin-top:2px;">'+(when?'joined '+escapeHtml(when):'')+'</div></div>'
       +'<div style="white-space:nowrap;display:flex;align-items:center;gap:10px;">'+(Number(u.beatsCount)||0)+' beats'
+      +(unver&&u.id!==ADMIN_UID?'<button class="rbtn" style="padding:6px 10px;border-color:#ff9f43;color:#ff9f43;" data-uid="'+escapeHtml(u.id)+'" data-name="'+escapeHtml(name)+'" onclick="verifyProducer(this.dataset.uid,this.dataset.name)">Verify</button>':'')
       +(u.id!==ADMIN_UID?'<button class="rbtn" style="padding:6px 10px;" data-uid="'+escapeHtml(u.id)+'" data-name="'+escapeHtml(name)+'" onclick="removeProducer(this.dataset.uid,this.dataset.name)">Remove</button>':'')
       +'</div></div>';
   }).join(''):'No producers yet.';
@@ -2919,6 +2920,21 @@ async function refreshProducerStatus(uids){
     _apStatus=Object.assign({},_apStatus,d.status||{});
     renderProducerRows();
   }catch(e){ /* badges are optional; list still works */ }
+}
+async function verifyProducer(uid,name){
+  if(!isAdmin()||!uid) return;
+  if(!confirm('Mark "'+name+'" as verified?\n\nThis confirms their email without them clicking a link. Only do this for people you know.')) return;
+  try{
+    toast('Verifying…');
+    const tok=await window._currentUser.getIdToken();
+    const r=await fetch('/api/admin-users',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'verify',uid})});
+    const raw=await r.text();
+    let data={}; try{ data=JSON.parse(raw); }catch(_){}
+    if(!r.ok) throw new Error(data.error||('HTTP '+r.status));
+    toast('Verified '+name+' ✓');
+    _apStatus[uid]=Object.assign({},_apStatus[uid],{verified:true});
+    renderProducerRows();
+  }catch(e){ toast('Could not verify: '+(e.message||'error')); }
 }
 async function removeProducer(uid,name){
   if(!isAdmin()||!uid) return;

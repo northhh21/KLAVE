@@ -51,6 +51,7 @@ async function requireAdmin(req, res) {
 //      Same as the old set-admin-claim.js: sets the admin claim on the admin UID only.
 // 2) POST (admin only) — admin user tools:
 //   { action: 'status', uids: [...] }  -> { status: { uid: { verified } } }
+//   { action: 'verify', uid }          -> marks the user's email as verified (admin override)
 //   { action: 'remove', uid }          -> removes the user, their beats, follows, private data and login
 
 async function deleteQuery(q) {
@@ -110,6 +111,18 @@ async function userStatus(req, res) {
   return res.status(200).json({ status });
 }
 
+async function verifyUser(req, res) {
+  const { uid } = req.body || {};
+  if (!uid || typeof uid !== 'string') return res.status(400).json({ error: 'uid required' });
+  try {
+    await getAuth().updateUser(uid, { emailVerified: true });
+  } catch (e) {
+    if (e.code === 'auth/user-not-found') return res.status(404).json({ error: 'No login account found for this user' });
+    throw e;
+  }
+  return res.status(200).json({ ok: true });
+}
+
 export default async function handler(req, res) {
   try { ensureInit(); } catch (e) {
     console.error('admin-users init failed:', e);
@@ -136,6 +149,7 @@ export default async function handler(req, res) {
     const action = req.body && req.body.action;
     if (action === 'remove') return await removeUser(req, res, caller);
     if (action === 'status') return await userStatus(req, res);
+    if (action === 'verify') return await verifyUser(req, res);
     return res.status(400).json({ error: 'Unknown action' });
   } catch (e) {
     console.error('admin-users failed:', e);

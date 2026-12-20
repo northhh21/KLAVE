@@ -1198,11 +1198,17 @@ body:not(.signed-in) #mn-out{display:none;}
 html.role-artist .mn-sell{display:none;}
 .bc-cart svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .bottom-nav{justify-content:space-around;}
+
+/* ── CHRISTMAS 2026 (auto-hides after Jan 2) ── */
+.xk{position:relative;display:inline-block;font-style:normal;}
+.xmas-on .xk::before{content:'';position:absolute;width:.95em;height:.7em;left:-.3em;top:-.5em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C6 10 16 3 28 5 C27 11 29 17 36 24 Z' fill='%23D91E2B'/%3E%3Crect x='2' y='22' width='36' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='30' cy='5' r='4' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg);pointer-events:none;z-index:2;}
+#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none;}
+#xmas-snow.show{display:block;}
 </style>
 </head>
 <body>
 <div id="klave-splash">
-  <div class="splash-logo glitch" data-text="KLAVE">KL<span>A</span>VE</div>
+  <div class="splash-logo glitch" data-text="KLAVE"><i class="xk">K</i>L<span>A</span>VE</div>
   <div class="splash-bar-track"><div class="splash-bar-fill" id="splash-bar-fill"></div></div>
   <div class="splash-pct" id="splash-pct">1%</div>
 </div>
@@ -1269,7 +1275,7 @@ html.role-artist .mn-sell{display:none;}
 <div class="topbar">
   <div class="tb-left">
     <button class="tb-ic" onclick="navTo('menu')" aria-label="Menu"><svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-    <div class="tb-logo" id="tb-logo" onclick="adminLogoTap()">KL<span>A</span>VE</div>
+    <div class="tb-logo" id="tb-logo" onclick="adminLogoTap()"><i class="xk">K</i>L<span>A</span>VE</div>
   </div>
   <div class="tb-right">
     <button class="tb-ic" onclick="openCart()" aria-label="Cart"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 002 1.6h7.7a2 2 0 002-1.5L21 8H6"/></svg><span class="cart-badge" id="cart-badge" style="display:none">0</span></button>
@@ -1299,47 +1305,6 @@ html.role-artist .mn-sell{display:none;}
   <div class="screen active" id="s-home">
     <div class="home-wrap">
       <div class="bs-hero"><div class="bs-hero-k">THE HUMAN-MADE BEAT MARKETPLACE</div><h1>Buy and sell beats made by real producers</h1><p>Preview, license and download in minutes. Every badge is checked by KLAVE.</p><div class="bs-hero-cta"><button class="bs-btn" onclick="document.getElementById('cards-scroll').scrollIntoView({behavior:'smooth',block:'center'})">Browse beats</button><button class="bs-btn ghost" onclick="producerOnly('upload')">Start selling</button></div></div>
-      <div class="hm-strip"><div class="hm-dot"></div><div><b>VERIFIED HUMAN-MADE BEATS</b><span>Beats with the green badge are checked by KLAVE. No AI-generated tracks.</span></div></div>
-      <div class="featured" id="featured-card">
-        <div class="featured-loading glitch-t" data-text="LOADING BEATS">LOADING BEATS</div>
-        <div class="featured-tag" id="featured-tag">// KLAVE</div>
-        <div class="featured-title" id="featured-title">UPLOAD<br>YOUR BEAT</div>
-        <div class="featured-sub" id="featured-sub">Drop your first beat to get started</div>
-        <div class="featured-play" id="featured-play" style="display:none" onclick="playBeat(0)">▶</div>
-      </div>
-      <div class="home-skel" id="home-skel" aria-hidden="true">
-        <div class="skel-cards"><div class="skel-b skel-card"></div><div class="skel-b skel-card"></div><div class="skel-b skel-card"></div></div>
-        <div class="skel-list"><div class="skel-b skel-row"></div><div class="skel-b skel-row"></div><div class="skel-b skel-row"></div><div class="skel-b skel-row"></div></div>
-      </div>
-      <div class="home-chips" id="home-chips"></div>
-      <div class="section-head">
-        <div class="section-title">New &amp; Notable</div>
-        <div class="section-more" onclick="navTo('search')">See all ›</div>
-      </div>
-      <div class="cards-scroll" id="cards-scroll"></div>
-      <div class="section-head" style="margin-top:16px;">
-        <div class="section-title">Top Producers</div>
-        <div class="section-more"></div>
-      </div>
-      <div class="producers-strip" id="producers-strip"></div>
-      <div class="section-head" style="margin-top:16px;">
-        <div class="section-title">Trending Tracks</div>
-        <div class="section-more"></div>
-      </div>
-      <div class="beat-list" id="beat-list"></div>
-    </div>
-  </div>
-
-  <!-- MENU -->
-  <div class="screen" id="s-menu">
-    <div class="menu-wrap">
-      <div class="mn-head" id="mn-head" onclick="gated('profile')"><div class="mn-av" id="mn-av">?</div><div class="mn-id"><div class="mn-name" id="mn-name">Welcome</div><div class="mn-tier" id="mn-tier">Log in to buy and sell beats</div></div><span class="mn-chev">›</span></div>
-      <div class="mn-title">My Shopping</div>
-      <div class="mn-card"><div class="mn-row" onclick="openCart()"><span class="mn-ic" style="color:#ffb02e"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></span><span class="mn-label">Cart<span class="mn-count" id="mn-count"></span></span><span class="mn-chev">›</span></div></div>
-      <div class="mn-title">Settings</div>
-      <div class="mn-card"><div class="mn-row" onclick="gated('profile')"><span class="mn-ic" style="color:#9aa3b8"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="mn-label">Account &amp; profile</span><span class="mn-chev">›</span></div><div class="mn-row" onclick="gated('plans')"><span class="mn-ic" style="color:#a78bfa"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg></span><span class="mn-label">Plans</span><span class="mn-chev">›</span></div><div class="mn-row" onclick="toggleKlaveCurrency()"><span class="mn-ic" style="color:#34d399"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><span class="mn-label">Currency ($ / ₦)</span><span class="mn-chev">›</span></div><div class="mn-row" onclick="toggleNero()"><span class="mn-ic" style="color:#5b8def"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg></span><span class="mn-label">Ask NERO</span><span class="mn-chev">›</span></div></div>
-      <div class="mn-sell"><div class="mn-title">Sell on KLAVE</div>
-      <div class="mn-card"><div class="mn-row" onclick="producerOnly('upload')"><span class="mn-ic" style="color:#ff5a5f"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="mn-label">Upload a beat</span><span class="mn-chev">›</span></div></div></div>
       <div class="mn-card mn-out" id="mn-out" style="margin-top:22px;"><div class="mn-row" onclick="doSignOut()"><span class="mn-label" style="color:#ff6677;">Sign out</span></div></div>
     </div>
   </div>
@@ -5514,6 +5479,37 @@ function renderMenu(){
       return r;
     };
   }
+})();
+</script>
+
+<canvas id="xmas-snow"></canvas>
+<script>
+// ── CHRISTMAS 2026: active Dec 1 → Jan 2, then switches itself off ──
+(function(){
+  var now=new Date();
+  var on=now>=new Date('2026-12-01T00:00:00')&&now<new Date('2027-01-03T00:00:00');
+  if(!on) return;
+  document.documentElement.classList.add('xmas-on');
+  var cv=document.getElementById('xmas-snow'); if(!cv) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  cv.classList.add('show');
+  var ctx=cv.getContext('2d'),W=0,H=0,flakes=[],N=38,raf=null;
+  function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  size(); window.addEventListener('resize',size);
+  for(var i=0;i<N;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.4+Math.random()*.9,d:Math.random()*6.28});
+  function tick(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='rgba(255,255,255,.75)';
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i]; f.y+=f.v; f.d+=.01; f.x+=Math.sin(f.d)*.4;
+      if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.28); ctx.fill();
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  tick();
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){cancelAnimationFrame(raf);}else{tick();}
+  });
 })();
 </script>
 </body>

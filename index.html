@@ -1199,9 +1199,10 @@ html.role-artist .mn-sell{display:none;}
 .bc-cart svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .bottom-nav{justify-content:space-around;}
 
-/* ── CHRISTMAS 2026 (auto-hides after Jan 2) ── */
+/* ── CHRISTMAS 2026 (auto-off Jan 3) ── */
 .xk{position:relative;display:inline-block;font-style:normal;}
-.xmas-on .xk::before{content:'';position:absolute;width:.95em;height:.7em;left:-.3em;top:-.5em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 24 C6 10 16 3 28 5 C27 11 29 17 36 24 Z' fill='%23D91E2B'/%3E%3Crect x='2' y='22' width='36' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='30' cy='5' r='4' fill='%23fff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-12deg);pointer-events:none;z-index:2;}
+.xmas-on .tb-logo{padding-top:6px;}
+.xmas-on .xk::before{content:'';position:absolute;width:1.9em;height:1.4em;left:-.75em;top:-.95em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23F0303A'/%3E%3Cstop offset='.55' stop-color='%23C8141F'/%3E%3Cstop offset='1' stop-color='%237A0A12'/%3E%3C/linearGradient%3E%3CradialGradient id='w' cx='.4' cy='.35' r='.8'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23EDEFF3'/%3E%3Cstop offset='1' stop-color='%23B9BEC8'/%3E%3C/radialGradient%3E%3Cfilter id='f' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M18 100 C20 70 30 40 62 24 C96 8 130 28 142 62 L72 90 C55 94 38 98 18 100 Z' fill='url(%23r)'/%3E%3Cpath d='M44 62 C60 44 84 34 104 36' stroke='%237A0A12' stroke-width='3' fill='none' opacity='.5'/%3E%3Cpath d='M36 84 C56 62 80 52 112 48' stroke='%23FF6B73' stroke-width='2.5' fill='none' opacity='.35'/%3E%3Cpath d='M46 86 C72 72 112 60 148 58 C156 72 150 86 138 92 C110 100 76 108 50 108 Z' fill='url(%23w)' filter='url(%23f)'/%3E%3Ccircle cx='17' cy='104' r='13' fill='url(%23w)' filter='url(%23f)'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-8deg);pointer-events:none;z-index:3;}
 #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;display:none;}
 #xmas-snow.show{display:block;}
 </style>
@@ -1305,6 +1306,47 @@ html.role-artist .mn-sell{display:none;}
   <div class="screen active" id="s-home">
     <div class="home-wrap">
       <div class="bs-hero"><div class="bs-hero-k">THE HUMAN-MADE BEAT MARKETPLACE</div><h1>Buy and sell beats made by real producers</h1><p>Preview, license and download in minutes. Every badge is checked by KLAVE.</p><div class="bs-hero-cta"><button class="bs-btn" onclick="document.getElementById('cards-scroll').scrollIntoView({behavior:'smooth',block:'center'})">Browse beats</button><button class="bs-btn ghost" onclick="producerOnly('upload')">Start selling</button></div></div>
+      <div class="hm-strip"><div class="hm-dot"></div><div><b>VERIFIED HUMAN-MADE BEATS</b><span>Beats with the green badge are checked by KLAVE. No AI-generated tracks.</span></div></div>
+      <div class="featured" id="featured-card">
+        <div class="featured-loading glitch-t" data-text="LOADING BEATS">LOADING BEATS</div>
+        <div class="featured-tag" id="featured-tag">// KLAVE</div>
+        <div class="featured-title" id="featured-title">UPLOAD<br>YOUR BEAT</div>
+        <div class="featured-sub" id="featured-sub">Drop your first beat to get started</div>
+        <div class="featured-play" id="featured-play" style="display:none" onclick="playBeat(0)">▶</div>
+      </div>
+      <div class="home-skel" id="home-skel" aria-hidden="true">
+        <div class="skel-cards"><div class="skel-b skel-card"></div><div class="skel-b skel-card"></div><div class="skel-b skel-card"></div></div>
+        <div class="skel-list"><div class="skel-b skel-row"></div><div class="skel-b skel-row"></div><div class="skel-b skel-row"></div><div class="skel-b skel-row"></div></div>
+      </div>
+      <div class="home-chips" id="home-chips"></div>
+      <div class="section-head">
+        <div class="section-title">New &amp; Notable</div>
+        <div class="section-more" onclick="navTo('search')">See all ›</div>
+      </div>
+      <div class="cards-scroll" id="cards-scroll"></div>
+      <div class="section-head" style="margin-top:16px;">
+        <div class="section-title">Top Producers</div>
+        <div class="section-more"></div>
+      </div>
+      <div class="producers-strip" id="producers-strip"></div>
+      <div class="section-head" style="margin-top:16px;">
+        <div class="section-title">Trending Tracks</div>
+        <div class="section-more"></div>
+      </div>
+      <div class="beat-list" id="beat-list"></div>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="screen" id="s-menu">
+    <div class="menu-wrap">
+      <div class="mn-head" id="mn-head" onclick="gated('profile')"><div class="mn-av" id="mn-av">?</div><div class="mn-id"><div class="mn-name" id="mn-name">Welcome</div><div class="mn-tier" id="mn-tier">Log in to buy and sell beats</div></div><span class="mn-chev">›</span></div>
+      <div class="mn-title">My Shopping</div>
+      <div class="mn-card"><div class="mn-row" onclick="openCart()"><span class="mn-ic" style="color:#ffb02e"><svg viewBox="0 0 24 24"><path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg></span><span class="mn-label">Cart<span class="mn-count" id="mn-count"></span></span><span class="mn-chev">›</span></div></div>
+      <div class="mn-title">Settings</div>
+      <div class="mn-card"><div class="mn-row" onclick="gated('profile')"><span class="mn-ic" style="color:#9aa3b8"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="mn-label">Account &amp; profile</span><span class="mn-chev">›</span></div><div class="mn-row" onclick="gated('plans')"><span class="mn-ic" style="color:#a78bfa"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 1-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4 2 9.5l7-1z"/></svg></span><span class="mn-label">Plans</span><span class="mn-chev">›</span></div><div class="mn-row" onclick="toggleKlaveCurrency()"><span class="mn-ic" style="color:#34d399"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span><span class="mn-label">Currency ($ / ₦)</span><span class="mn-chev">›</span></div><div class="mn-row" onclick="toggleNero()"><span class="mn-ic" style="color:#5b8def"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12" y2="17"/></svg></span><span class="mn-label">Ask NERO</span><span class="mn-chev">›</span></div></div>
+      <div class="mn-sell"><div class="mn-title">Sell on KLAVE</div>
+      <div class="mn-card"><div class="mn-row" onclick="producerOnly('upload')"><span class="mn-ic" style="color:#ff5a5f"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span class="mn-label">Upload a beat</span><span class="mn-chev">›</span></div></div></div>
       <div class="mn-card mn-out" id="mn-out" style="margin-top:22px;"><div class="mn-row" onclick="doSignOut()"><span class="mn-label" style="color:#ff6677;">Sign out</span></div></div>
     </div>
   </div>
@@ -5487,16 +5529,15 @@ function renderMenu(){
 // ── CHRISTMAS 2026: active Dec 1 → Jan 2, then switches itself off ──
 (function(){
   var now=new Date();
-  var on=now>=new Date('2026-12-01T00:00:00')&&now<new Date('2027-01-03T00:00:00');
-  if(!on) return;
+  if(!(now>=new Date('2026-12-01T00:00:00')&&now<new Date('2027-01-03T00:00:00'))) return;
   document.documentElement.classList.add('xmas-on');
   var cv=document.getElementById('xmas-snow'); if(!cv) return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   cv.classList.add('show');
-  var ctx=cv.getContext('2d'),W=0,H=0,flakes=[],N=38,raf=null;
+  var ctx=cv.getContext('2d'),W=0,H=0,flakes=[],raf=null;
   function size(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
   size(); window.addEventListener('resize',size);
-  for(var i=0;i<N;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.4+Math.random()*.9,d:Math.random()*6.28});
+  for(var i=0;i<38;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:.4+Math.random()*.9,d:Math.random()*6.28});
   function tick(){
     ctx.clearRect(0,0,W,H); ctx.fillStyle='rgba(255,255,255,.75)';
     for(var i=0;i<flakes.length;i++){
@@ -5507,9 +5548,7 @@ function renderMenu(){
     raf=requestAnimationFrame(tick);
   }
   tick();
-  document.addEventListener('visibilitychange',function(){
-    if(document.hidden){cancelAnimationFrame(raf);}else{tick();}
-  });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){cancelAnimationFrame(raf);}else{tick();} });
 })();
 </script>
 </body>

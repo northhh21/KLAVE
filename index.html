@@ -4424,8 +4424,12 @@ async function submitCheckout(){
 
   btn.textContent='OPENING PAYMENT...';
 
+  const ref = 'klv_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+  try{ localStorage.setItem('klavePending', JSON.stringify({ref, uid:window._currentUser.uid, beatId:b.id, title:b.title, prod:b.prod, at:Date.now()})); }catch(e){}
+
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
+    ref: ref,
     email: email,
     amount: amountKobo,
     currency: 'NGN',
@@ -4448,6 +4452,38 @@ async function submitCheckout(){
 
 let _lastPurchase=null;
 
+// Finish a payment the popup never reported (bank app, reload, in-app browser).
+let _resuming=false;
+async function resumePendingPayment(){
+  if(_resuming || !window._currentUser) return;
+  let p; try{ p=JSON.parse(localStorage.getItem('klavePending')); }catch(e){}
+  if(!p || p.uid!==window._currentUser.uid || Date.now()-p.at>86400000) return;
+  _resuming=true;
+  try{
+    const res=await fetch('/api/verify-payment',{method:'POST',
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+await window._currentUser.getIdToken()},
+      body:JSON.stringify({reference:p.ref})});
+    const data=await res.json();
+    if(res.ok && data.success && data.audioUrl){
+      localStorage.removeItem('klavePending');
+      _lastPurchase={beatTitle:p.title,prod:p.prod,tier:data.tier,amountPaidNaira:data.amountPaidNaira,
+        buyerEmail:window._currentUser.email,reference:data.reference,date:new Date().toLocaleDateString()};
+      document.getElementById('checkout-download-link').href=data.audioUrl;
+      document.getElementById('checkout-form-wrap').style.display='none';
+      document.getElementById('checkout-success-wrap').style.display='block';
+      document.getElementById('checkout-modal').classList.add('on');
+    }
+  }catch(e){ console.error('Resume failed:',e); }
+  _resuming=false;
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) resumePendingPayment(); });
+// Also after a reload, once sign-in has been restored.
+let _resumeTries=0;
+const _resumeTimer=setInterval(()=>{
+  if(window._currentUser){ resumePendingPayment(); clearInterval(_resumeTimer); }
+  else if(++_resumeTries>30) clearInterval(_resumeTimer);
+},1000);
+
 async function verifyKlavePayment(reference){
   const btn=document.getElementById('checkout-submit-btn');
   btn.textContent='VERIFYING PAYMENT...';
@@ -4465,6 +4501,7 @@ async function verifyKlavePayment(reference){
     const data = await res.json();
 
     if(res.ok && data.success){
+      try{ localStorage.removeItem('klavePending'); }catch(e){}
       const buyerEmail = document.getElementById('checkout-email').value.trim();
       const emailEcho2=document.getElementById('checkout-email-echo');
       if(emailEcho2) emailEcho2.textContent = buyerEmail;

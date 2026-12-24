@@ -72,6 +72,21 @@ export default async function handler(req, res) {
       // where a subscriber's card failed once, got fixed, and this renewal
       // succeeding should restore their paid tier if it had lapsed.
       case 'charge.success': {
+        // Beat or cart purchase: confirm it here even if the buyer's browser never did.
+        // verify-payment is idempotent, so running it twice is safe.
+        const meta = event.data.metadata || {};
+        if (meta.beatId || Array.isArray(meta.items)) {
+          const r = await fetch(`https://${req.headers.host}/api/verify-payment`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reference: event.data.reference }),
+          });
+          if (!r.ok) console.error('Beat verify failed', r.status, event.data.reference, await r.text());
+          // 5xx: ask Paystack to retry
+          if (r.status >= 500) return res.status(500).json({ error: 'verify failed' });
+          break;
+        }
+
         const planCode = event.data.plan;
         const tier = PLAN_CODE_TO_TIER[planCode];
         if (!tier) break; // not a subscription charge we recognize — ignore
